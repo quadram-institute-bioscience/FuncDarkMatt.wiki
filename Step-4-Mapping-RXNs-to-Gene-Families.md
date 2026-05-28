@@ -6,11 +6,19 @@ Each per-species `*_RXNS.txt` file from Step 3 is mapped to UniRef90 gene famili
 
 Strategies are applied from most to least specific. Reactions unmapped by one strategy are passed to the next.
 
-| Priority | Strategy | Matching key |
-|----------|----------|--------------|
-| 1 | **Protein Accession** | Direct UniProt accession match (performed in Step 3.2) |
-| 2 | **EC-Number** | Shared EC number(s) between reaction and UniRef90 cluster |
-| 3 | **Exact Pfam Set** | Identical Pfam domain set (order-independent, exact match only) |
+```
+All RXNs with UniProt Accession (UP-AC)  → GF assigned (UP-AC pool)
+         ↓
+All RXNs → EC mapping
+   EC hit? → GF assigned (EC + UP-AC pooled if UP-AC exists for that RXN)  → File 1 reactions
+   No EC hit? → residual
+         ↓
+Residuals → Pfam mapping
+   Pfam hit? → GF assigned (Pfam + UP-AC pooled if UP-AC exists for that RXN) → File 2 additions
+   No Pfam hit? → final residual
+         ↓
+Final residuals → PA-only GF (if PA existed) or no GF → File 3 unique additions
+```
 
 ### Exact Pfam Set Matching — Detail
 
@@ -57,7 +65,7 @@ Three directories are created under `BASE_DIR`:
 |-----------|----------|
 | `rxn_ec_uniref90/` | EC-number based RXN→GF mappings |
 | `rxn_exactpfamset_uniref90/` | Exact Pfam set RXN→GF mappings |
-| `rxn_proteinaccession_uniref90/` | Protein-accession based RXN→GF mappings |
+| `rxn_proteinaccession_uniref90/` | UP-AC (UniProt Accession (UP-AC) based RXN→GF mappings |
 
 Each directory contains:
 - `RXN_GF-{NAME}.txt` — reactions successfully mapped to a GF

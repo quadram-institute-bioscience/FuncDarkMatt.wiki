@@ -8,7 +8,7 @@ This Wiki documents the end-to-end pipeline for creating reaction-to-gene-family
 |----------|---------|-------|
 | **UniProtKB** | 2019_01 | Swiss-Prot and TrEMBL databases |
 | **UniRef90** | 2019_01 | Clustered sequences at 90% identity |
-| **BioCyc** | v28.5 (December 10, 2024) | Downloaded under necessary license |
+| **BioCyc** | v29.0 (December 10, 2024) | Downloaded under necessary license |
 
 ## Prerequisites
 
