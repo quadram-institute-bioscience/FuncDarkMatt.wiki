@@ -26,14 +26,19 @@ This Wiki documents the end-to-end pipeline for creating reaction-to-gene-family
 | `map_uniref90_ecpfam_v02.py` | Step 2 |
 | `build_uniref90sql_db.py` | Step 2 |
 | `get_uniref90_members.py` | Step 2 |
-| `uniref_sqlite_cli.py` | Step 2 |
+| `uniref_sqlite.py` | Step 2, 3 |
 | `parse_proteins-dat.py` | Step 3 |
-| `parse_enzrxns-dat.py` | Step 3 |
-| `merge_enzrxns_proteins.py` | Step 3 |
+| `parse_enzrxn-dat.py` | Step 3 |
+| `parse_reactions-dat.py` | Step 3 |
+| `join_reactions.py` | Step 3 |
+| `expand_enzrxn.py` | Step 3 |
+| `merge_enzrxn_pfam_rxn.py` | Step 3 |
 | `merge_rxn_ec_pfam.py` | Step 3 |
-| `combine_rxn_pfam_ec.py` | Step 3 |
-| `merge_rxn_uniref90.py` | Step 3 |
-| `merge_rxn_pfam_uniref.py` | Step 3 |
+| `query_uniref90sql_db.py` | Step 4 |
+| `rxn_bicoyc_merge.py` | Step 5 |
+| `aggregate_rxns/phase1_partition.py` | Step 5 |
+| `aggregate_rxns/phase2_dedup_bucket.py` | Step 5 |
+| `aggregate_rxns/phase3_concat.py` | Step 5 |
 
 ## Pipeline Overview
 
