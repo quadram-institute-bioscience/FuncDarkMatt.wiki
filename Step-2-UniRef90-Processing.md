@@ -49,7 +49,7 @@ python3 get_uniref90_members.py \
     --log-every 1000000
 
 # Build members SQLite database
-python3 uniref_sqlite_cli.py build \
+python3 uniref_sqlite.py build \
     -m uniref90_members.csv \
     -d uniref90_members
 ```
