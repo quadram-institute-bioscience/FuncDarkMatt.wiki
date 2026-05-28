@@ -83,8 +83,8 @@ What it runs internally:
 ```bash
 python phase3_concat.py \
     --dedup-dir   "$DEDUP_DIR" \
-    --final-output "$OUTPUT" \
-    --n-buckets    "$N_CHUNKS"
+    --final-output "$OUTPUT_FILENAME" \
+    --n-buckets    "$N_CHUNKS" # in this case its 512
 ```
 
 **SLURM resources:** 1 core, 100 GB RAM, up to 7 days
@@ -94,7 +94,7 @@ python phase3_concat.py \
 
 ## Protein Accession Based Mapping
 
-Merges all `RXN_GF-*.txt` files from `rxn_proteinaccession_uniref90/` using the same three-phase pipeline as [Exact Pfam Set Based Mapping](#exact-pfam-set-based-mapping). Only `--input-dir`, `--bucket-dir`, `-dedup-dir`  `--final-output` need to change.
+Merges all `RXN_GF-*.txt` files from `rxn_proteinaccession_uniref90/` using the same three-phase pipeline as [Exact Pfam Set Based Mapping](#exact-pfam-set-based-mapping). Only `--input-dir=rxn_proteinaccession_uniref90`, `--bucket-dir=buckets`, `-dedup-dir=dedup`  `--final-output=` need to change.
 
 ---
 
