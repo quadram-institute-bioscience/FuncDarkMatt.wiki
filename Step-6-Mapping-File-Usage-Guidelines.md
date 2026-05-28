@@ -1,80 +1,44 @@
 # Step 6: Mapping File Usage Guidelines
 
-Step 5 produces three output files. Each represents a different balance between **confidence** and **coverage**. This page explains what each file contains, what makes it distinct, and which one is appropriate for your analysis.
+Step 5 produces three output files representing increasing reaction coverage. All three share the same underlying logic: EC and Pfam determine when a reaction is resolved; UniProt-Accession (UP-AC) gene families are pooled into the assignment at whichever stage that happens. Reactions with no EC and no Pfam hit exit last, carrying UP-AC only assignments.
 
 ---
 
 ## The Three Output Files
 
-### 1. `RXN_GF-ECbasedMapping.txt` — EC-Number Based
+### 1. `RXN_GF-ECbasedMapping.txt`
+Reactions resolved by EC number. UP-AC gene families are pooled in where the reaction also has a UniProt accession match. EC-based assignments generalise broadly across organisms, making this the most consistent file for cross-sample comparisons.
 
-Reactions in this file were assigned to gene families **exclusively through EC numbers**. A reaction was included here only when its EC number matched a UniRef90 cluster in the database.
-
-**Use this file when:**
-- You need the highest-confidence assignments
-- Your downstream analysis is sensitive to false positives
-- You are comparing functional profiles across many samples and consistency matters more than coverage
-
-**What you give up:** Reactions that lack EC annotations — or whose EC numbers are absent from the UniRef90 database — will not appear here.
+**Use when:** cross-sample consistency matters more than coverage.
+**Excludes:** reactions with no EC annotation or no EC match in the database.
 
 ---
 
-### 2. `RXN_GF-ECplusExactPFAMsetbasedMapping.txt` — EC + Exact Pfam Set Based
+### 2. `RXN_GF-ECplusExactPFAMsetbasedMapping.txt`
+Adds reactions resolved by exact Pfam set matching (EC residuals only). UP-AC gene families are pooled in where applicable. Pfam matching is exact: a gene family is assigned only when its domain composition is identical to the query set — same domains, same count, any order.
 
-This file combines two strategies applied in strict priority order:
-
-1. **EC propagation** (same as File 1)
-2. For reactions that had **no EC hit**, an attempt is made using the **exact set of Pfam domain IDs** associated with the catalysing proteins
-
-A reaction enters this file either via EC or via an exact Pfam match — never both for the same reaction ID. The Pfam matching is "exact": all Pfam domains in the set must match, not just some of them.
-
-**Use this file when:**
-- You want broader coverage than EC-only, but still want controlled specificity
-- Your reactions of interest are well-characterised at the domain level (e.g. enzymes with conserved Pfam signatures)
-- You are willing to accept that Pfam-derived assignments carry slightly more uncertainty than EC-derived ones
-
-**What you give up:** Reactions whose catalysing proteins have no Pfam annotation, or whose Pfam set does not exactly match any cluster in the database, are still excluded.
+**Use when:** EC-only coverage is insufficient and your reactions have well-defined Pfam signatures.
+**Excludes:** reactions with no EC and no exact Pfam match, even if they carry UP-AC assignments.
 
 ---
 
-### 3. `RXN_GF-all` — EC + Exact Pfam Set + Protein Accession Based
+### 3. `RXN_GF-all.txt`
+Adds reactions resolved by UP-AC only — those with no EC hit and no Pfam hit but with a direct UniProt accession link in BioCyc. These assignments are protein-specific rather than class-generalised, making them less portable across organisms but fully supported by BioCyc curation.
 
-This file represents **maximum coverage**. It is built from all three strategies applied in cascade:
-
-1. EC propagation
-2. Exact Pfam set matching (on EC residuals)
-3. Direct protein accession lookup (on Pfam residuals)
-
-Reactions that could not be resolved by EC or Pfam are assigned using the raw protein accession numbers from BioCyc. This last tier is the least specific: it maps a reaction to whichever gene families those proteins belong to, regardless of domain structure.
-
-**Use this file when:**
-- Coverage is the priority and you want as many reactions annotated as possible
-- You are doing exploratory analysis or building broad functional profiles
-- You understand that the protein-accession tier introduces more noise and are prepared to handle it downstream (e.g. by filtering on mapping tier or confidence scores)
-
-**What you give up:** Precision. The third tier does not verify biochemical logic — it simply asks "which gene families contain a protein known to catalyse this reaction?"
+**Use when:** maximum coverage is required and protein-specific assignments are acceptable.
+**Excludes:** nothing within pipeline scope — reactions with no EC, Pfam, or PA link cannot be resolved.
 
 ---
 
 ## At a Glance
 
-| File | Mapping strategies used | Confidence | Coverage |
-|------|------------------------|------------|----------|
-| `RXN_GF-ECbasedMapping.txt` | EC only | Highest | Lowest |
-| `RXN_GF-ECplusExactPFAMsetbasedMapping.txt` | EC → Exact Pfam | High | Moderate |
-| `RXN_GF-all` | EC → Exact Pfam → Protein accession | Moderate | Highest |
+| File | Resolved by | PA pooled? | Coverage |
+|------|------------|------------|----------|
+| `RXN_GF-ECbasedMapping.txt` | EC | Yes, where applicable | Lowest |
+| `RXN_GF-ECplusExactPFAMsetbasedMapping.txt` | EC + Pfam | Yes, where applicable | Moderate |
+| `RXN_GF-all.txt` | EC + Pfam + UP-PA-only | Yes, where applicable | Highest |
 
-Each file is a **strict superset of the one above it**: every reaction in File 1 also appears in File 2, and every reaction in File 2 also appears in File 3.
-
----
-
-## Which File Should I Choose?
-
-**Start with `RXN_GF-ECbasedMapping.txt`** if your analysis requires well-established biochemical links and your reactions of interest are broadly annotated with EC numbers.
-
-**Move to `RXN_GF-ECplusExactPFAMsetbasedMapping.txt`** if EC-only leaves too many reactions unannotated and your proteins carry reliable Pfam signatures.
-
-**Use `RXN_GF-all`** if you need the broadest possible reaction space, accept a higher false-positive rate, or are in early exploration where missing a reaction is costlier than including a spurious one.
+Each file is a **strict superset** of the one above it.
 
 ---
 
