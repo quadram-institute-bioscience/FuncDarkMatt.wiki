@@ -53,7 +53,7 @@ python phase1_partition.py \
 Runs as a SLURM array (one task per bucket). Each task reads its bucket file, external-sorts the `(RXN, GF)` pairs, deduplicates them, and writes a per-bucket TSV to `CHUNK_DIR`.
 
 ```bash
-sbatch --dependency=afterok:<PHASE1_JOB> phase2_submit.sh
+sbatch phase2_submit.sh
 ```
 
 What each array task runs internally:
@@ -75,7 +75,7 @@ python phase2_dedup_bucket.py \
 Runs after all Phase 2 tasks complete. Merges all per-bucket deduplicated TSVs into a single sorted output file.
 
 ```bash
-sbatch --dependency=afterok:<PHASE2_JOB> phase3_submit.sh
+sbatch phase3_submit.sh
 ```
 
 What it runs internally:
@@ -98,4 +98,4 @@ Merges all `RXN_GF-*.txt` files from `rxn_proteinaccession_uniref90/` using the 
 
 ---
 
-**Next:** [Mapping File Usage Guidelines](Mapping-File-Usage-Guidelines)
+**Next:** [Step 6 — Mapping File Usage Guidelines](Step-6-Mapping-File-Usage-Guidelines)
