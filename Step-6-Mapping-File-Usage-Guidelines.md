@@ -41,5 +41,28 @@ Adds reactions resolved by UniProtKB accession only — those with no EC hit and
 Each file is a **strict superset** of the one above it.
 
 ---
+## Using the mapping files with HUMAnN3
+The aggregated RXN→gene-family (GF) files mentioned above are custom
+mapping files compatible with HUMAnN3. They can be supplied directly to ([humann_regroup_table](https://github.com/biobakery/humann#humann_regroup_table)) with the
+-c/--custom flag to regroup a UniRef90 gene-family table into BioCyc/MetaCyc
+reactions. For example:
+
+```bash
+humann_regroup_table \
+  -i sample_genefamilies.tsv \
+  -c RXN_GF-all.txt \
+  -o sample_rxn_all.tsv
+```
+
+
+### Compatibility
+These [files](#at-a-glance) map BioCyc/MetaCyc reactions to their corresponding
+UniRef90 gene families and are valid only when the gene-family table was
+generated against the UniRef90 2019_01 database (the uniref90_201901 /
+201901b DIAMOND databases). This covers all HUMAnN 3.x releases (v3.0
+through v3.8), which share the same UniRef90 2019_01 clustering and therefore
+produce gene families with matching UniRef90_* identifiers; the 201901b build
+is a re-annotation of the 2019_01 release and does not change cluster IDs or
+membership.
 
 **Previous:** [Step 5 — Aggregating Multi-Species Mappings](Step-5-Aggregating-Multi-Species-Mappings)
