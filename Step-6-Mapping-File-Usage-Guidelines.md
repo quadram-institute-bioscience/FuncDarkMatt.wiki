@@ -60,7 +60,7 @@ These [files](#at-a-glance) map BioCyc/MetaCyc reactions to their corresponding
 UniRef90 gene families and are valid only when the gene-family table was
 generated against the UniRef90 2019_01 database (the uniref90_201901 /
 201901b DIAMOND databases). This covers all HUMAnN 3.x releases (v3.0
-through v3.8), which share the same UniRef90 2019_01 clustering and therefore
+through v3.9), which share the same UniRef90 2019_01 clustering and therefore
 produce gene families with matching UniRef90_* identifiers; the 201901b build
 is a re-annotation of the 2019_01 release and does not change cluster IDs or
 membership.
